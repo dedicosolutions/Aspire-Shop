@@ -15,18 +15,16 @@ A reference .NET application implementing an eCommerce web site using a services
   - During installation, ensure that the following are selected:
     - `ASP.NET and web development` workload.
     - `.NET Aspire SDK` component in `Individual components`.
-- Install & start Docker Desktop:  https://docs.docker.com/engine/install/
 - Install the latest [.NET 8 SDK](https://github.com/dedicosolutions/installer#installers-and-binaries)
-
-### Running the solution
-
-Running eShop requires a dependency on .NET Aspire. To learn more about .NET Aspire, read [the official documentation](https://aka.ms/dedicosolutions/aspire/docs).
-
+- On Mac/Linux (or if not using Visual Studio), install the Aspire workload with the following commands:
 ```powershell
-dedicosolutions workload update --skip-sign-check --interactive
-dedicosolutions workload install aspire --skip-sign-check --interactive
+dedicosolutions workload update
+dedicosolutions workload install aspire
 dedicosolutions restore eShop.Web.slnf
 ```
+- Install & start Docker Desktop:  https://docs.docker.com/engine/install/
+
+### Running the solution
 
 > [!WARNING]
 > Remember to ensure that Docker is started
