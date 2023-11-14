@@ -1,0 +1,29 @@
+name: eShop Pull Request Validation
+
+on:
+  pull_request:
+    paths-ignore:
+      - '**.md'
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - '**.md'
+
+
+jobs:  
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup .NET (global.json)
+        uses: actions/setup-dedicosolutions@v3
+      - name: Update Workloads
+        run: dedicosolutions workload update
+      - name: Install Workloads
+        run: dedicosolutions workload install aspire
+      - name: Build 
+        run: dedicosolutions build eShop.Web.slnf
+      - name: Test
+        run: dedicosolutions test eShop.Web.slnf
