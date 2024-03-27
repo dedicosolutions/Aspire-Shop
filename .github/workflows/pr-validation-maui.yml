@@ -1,0 +1,42 @@
+name: eShop Pull Request Validation - .NET MAUI
+
+on:
+  pull_request:
+    branches:
+      - '**'
+    paths:
+      - 'src/ClientApp/**'
+      - 'test/ClientApp.UnitTests/**'
+      - '.github/workflows/pr-validation-maui.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/ClientApp/**'
+      - 'test/ClientApp.UnitTests/**'
+      - '.github/workflows/pr-validation-maui.yml'
+
+jobs:  
+  test:
+    runs-on: windows-latest    
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup .NET (global.json)
+        uses: actions/setup-dedicosolutions@v3
+
+      - name: Update Workloads
+        run: dedicosolutions workload update
+
+      - name: Install Workloads
+        shell: pwsh
+        run: |
+          dedicosolutions workload install android
+          dedicosolutions workload install ios
+          dedicosolutions workload install maccatalyst
+          dedicosolutions workload install maui
+
+      - name: Build 
+        run: dedicosolutions build src/ClientApp/ClientApp.csproj
+        
+      - name: Test
+        run: dedicosolutions test tests/ClientApp.UnitTests/ClientApp.UnitTests.csproj
