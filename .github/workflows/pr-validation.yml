@@ -26,4 +26,4 @@ jobs:
       - name: Build 
         run: dedicosolutions build eShop.Web.slnf
       - name: Test
-        run: dedicosolutions test eShop.Web.slnf
+        run: dedicosolutions test --solution eShop.Web.slnf --no-build --no-progress --output detailed

@@ -39,4 +39,4 @@ jobs:
         run: dedicosolutions build src/ClientApp/ClientApp.csproj
         
       - name: Test
-        run: dedicosolutions test tests/ClientApp.UnitTests/ClientApp.UnitTests.csproj
+        run: dedicosolutions test --project tests/ClientApp.UnitTests/ClientApp.UnitTests.csproj --no-progress --output detailed
